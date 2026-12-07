@@ -137,7 +137,6 @@ ros2 launch my_robot_description nav2_sim_launch.py
 
 - 机器人出现在上一轮的位置，而不是 `(7,4)`
 - 两套 Nav2 同时跑，抢同一批话题和 TF
-- costmap 不发布、目标点卡住、机器人乱跑
 
 `nav2_sim_launch.py` 内置了清理逻辑（`cleanup:=true`）：
 

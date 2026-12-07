@@ -242,8 +242,16 @@ def generate_launch_description():
             description="地图 yaml 的绝对路径"
         ),
 
+        # 两个插件缺一不可，别删：
+        #   libgazebo_ros_init.so     → 发布 /clock。没有它，所有 use_sim_time 节点
+        #                               的 now() 永远卡在 0，costmap 的时间门控永不成立，
+        #                               /costmap 一条消息都不会发（导航还会"看起来正常"）
+        #   libgazebo_ros_factory.so  → 提供 /spawn_entity，用来生成机器人
         ExecuteProcess(
-            cmd=["gzserver", "--verbose", "-s", "libgazebo_ros_factory.so", world_file],
+            cmd=["gzserver", "--verbose",
+                 "-s", "libgazebo_ros_init.so",
+                 "-s", "libgazebo_ros_factory.so",
+                 world_file],
             output="screen",
         ),
         ExecuteProcess(

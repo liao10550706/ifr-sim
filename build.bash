@@ -1,8 +1,8 @@
 #!/bin/bash
 
 # 定义构建和安装的输出目录
-BUILD_DIR="/home/zhy/zhy-ros2/build"
-INSTALL_DIR="/home/zhy/zhy-ros2/install"
+BUILD_DIR="/home/teresa/ifr_sim_ws/2025RMU_IFR_SIMULATION/build"
+INSTALL_DIR="/home/teresa/ifr_sim_ws/2025RMU_IFR_SIMULATION/install"
 
 # 确保构建目录存在
 mkdir -p "${BUILD_DIR}"

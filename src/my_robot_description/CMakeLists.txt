@@ -28,5 +28,9 @@ install(DIRECTORY maps/
 install(DIRECTORY config/
   DESTINATION share/${PROJECT_NAME}/config
 )
+# 安装 RViz 配置（必须有，否则 install 模式下 rviz2 找不到配置文件）
+install(DIRECTORY rviz/
+  DESTINATION share/${PROJECT_NAME}/rviz
+)
 # ament 包设置
 ament_package()

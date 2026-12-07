@@ -51,7 +51,7 @@ def generate_launch_description():
                             PythonLaunchDescriptionSource(navigation2_launch_file),
                             launch_arguments={
                                 'use_sim_time': 'true',
-                                 'map': '/home/zhy/zhy-ros2/my_robot/my_robot_description/maps/7v7map.yaml'
+                                 'map': '/home/teresa/ifr_sim_ws/2025RMU_IFR_SIMULATION/src/my_robot_description/maps/7v7map.yaml'
                             }.items()
                         )
 

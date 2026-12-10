@@ -15,11 +15,11 @@
 amcl:
   ros__parameters:
     use_sim_time: True
-    alpha1: 0.2
-    alpha2: 0.2
-    alpha3: 0.2
-    alpha4: 0.2
-    alpha5: 0.2
+    alpha1: 0.02
+    alpha2: 0.02
+    alpha3: 0.02
+    alpha4: 0.02
+    alpha5: 0.02
     base_frame_id: "base_footprint"
     beam_skip_distance: 0.5
     beam_skip_error_threshold: 0.9
@@ -33,7 +33,7 @@ amcl:
     laser_min_range: 0.25
     laser_model_type: "likelihood_field"
     # 720 线太多，降采样到 90 束，算得快且够用
-    max_beams: 90
+    max_beams: 180
     max_particles: 2000
     min_particles: 500
     odom_frame_id: "odom"
@@ -47,11 +47,11 @@ amcl:
     sigma_hit: 0.2
     tf_broadcast: true
     transform_tolerance: 1.0
-    update_min_a: 0.2
+    update_min_a: 0.1
     update_min_d: 0.25
-    z_hit: 0.5
+    z_hit: 0.8
     z_max: 0.05
-    z_rand: 0.5
+    z_rand: 0.1
     z_short: 0.05
     scan_topic: scan
     set_initial_pose: true
@@ -70,8 +70,9 @@ bt_navigator:
     bt_loop_duration: 10
     default_server_timeout: 20
     wait_for_service_timeout: 1000
-    # 想换成自己的行为树时，打开下面这行（Humble 的写法）：
-    # default_bt_xml_filename: "/home/teresa/my_tree.xml"
+    # 换自己的行为树时，打开下面这行（本构建里参数名是 default_nav_to_pose_bt_xml）：
+    # default_nav_to_pose_bt_xml: "/home/teresa/my_tree.xml"
+    # always_reload_bt_xml: true    # 改 XML 后不用重启，下次收到目标就重新加载
     plugin_lib_names:
       - nav2_compute_path_to_pose_action_bt_node
       - nav2_compute_path_through_poses_action_bt_node

@@ -96,7 +96,7 @@ def _cleanup(context):
 
 
 def generate_launch_description():
-    pkg_root = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+    pkg_root = os.path.dirname(os.path.dirname(os.path.realpath(__file__)))
     pkg_share = get_package_share_directory("my_robot_description")
 
     xacro_file = os.path.join(
